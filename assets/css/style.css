@@ -1,0 +1,673 @@
+/* ---------- НОВЫЙ СТИЛЬ ---------- */
+:root {
+  --bg-gradient: linear-gradient(145deg, #f5f0ff 0%, #ede7f6 100%);
+  --card-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 250, 240, 0.7));
+  --primary-gradient: linear-gradient(120deg, #7c5cff, #b47cff);
+  --primary: #7c5cff;
+  --primary-dark: #6248e0;
+  --accent: #b47cff;
+  --text-dark: #1e1a2f;
+  --text-muted: #5a4b6e;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 12px 24px -8px rgba(0, 0, 0, 0.1);
+  --radius-card: 1.2rem;
+  --radius-btn: 2rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-dark);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.2rem;
+  width: 100%;
+}
+
+main {
+  flex: 1;
+}
+
+/* --- шапка --- */
+header {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0.7rem 0;
+  gap: 0.6rem;
+}
+
+.logo a {
+  font-size: 1.3rem;
+  font-weight: 600;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.logo i {
+  font-size: 1.4rem;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+nav a:hover {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transform: translateY(-1px);
+}
+
+/* --- hero с местом под фото --- */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.5rem 0 2rem;
+  flex-wrap: wrap;
+}
+
+.hero-content {
+  flex: 1;
+}
+
+.hero-content h1 {
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.hero-content h1 span {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-content p {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 1.2rem;
+  max-width: 440px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+/* мягкое место для фото / иллюстрации */
+.hero-image {
+  flex: 1;
+  text-align: center;
+  background: radial-gradient(circle at 30% 30%, rgba(124, 92, 255, 0.05), transparent 70%);
+  border-radius: 2.5rem;
+  padding: 0.5rem;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
+
+.hero-image i {
+  font-size: 5rem;
+  background: linear-gradient(135deg, #b8a9ff, #d9caff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.02));
+  opacity: 0.85;
+  transition: 0.3s;
+}
+
+.hero-image i:hover {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+/* --- кнопки --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--radius-btn);
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.2s;
+  cursor: pointer;
+  border: none;
+  font-size: 0.9rem;
+}
+
+.btn-primary {
+  background: var(--primary-gradient);
+  color: white;
+  box-shadow: 0 2px 6px rgba(124, 92, 255, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(124, 92, 255, 0.35);
+}
+
+.btn-outline {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+  border: 1px solid #d9ceff;
+  color: var(--primary-dark);
+}
+
+.btn-outline:hover {
+  background: white;
+  border-color: var(--primary);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* --- карточки на главной --- */
+.features {
+  padding: 0.5rem 0 1rem;
+}
+
+.cards {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: var(--card-gradient);
+  backdrop-filter: blur(8px);
+  padding: 1.2rem;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+  flex: 1;
+  min-width: 200px;
+  transition: 0.25s;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.card:hover {
+  background: rgba(255, 255, 255, 0.92);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-icon {
+  font-size: 1.8rem;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+/* --- формы входа / регистрации --- */
+.auth-form {
+  max-width: 420px;
+  margin: 1.5rem auto;
+  background: var(--card-gradient);
+  backdrop-filter: blur(12px);
+  padding: 1.5rem;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.auth-form h2 {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  margin-bottom: 0.9rem;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+  display: block;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #e6deff;
+  border-radius: 1rem;
+  padding: 0.6rem 0.9rem;
+  font-family: inherit;
+  transition: 0.2s;
+  font-size: 0.9rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  background: white;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.15);
+}
+
+.error {
+  background: #ffe4e2;
+  color: #c84c3b;
+  padding: 0.5rem;
+  border-radius: 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.auth-link {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+}
+
+/* --- личный кабинет --- */
+.cabinet {
+  background: var(--card-gradient);
+  backdrop-filter: blur(8px);
+  border-radius: var(--radius-card);
+  padding: 1.2rem;
+  margin: 1rem 0;
+}
+
+.cabinet-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.2rem;
+}
+
+.cabinet-header i {
+  font-size: 2rem;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cabinet-info {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+
+.info-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+  border-radius: 1rem;
+  padding: 0.7rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex: 1;
+}
+
+.info-card i {
+  font-size: 1.3rem;
+  color: var(--primary);
+}
+
+.info-card label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.info-card p {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* ===== ВКЛАДКА "МОИ ДЕЛА" (обновлённая) ===== */
+.deeds-page {
+  margin: 1rem 0;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.page-header h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.deeds-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.deed-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(4px);
+  border-radius: 1.1rem;
+  padding: 0.8rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  transition: 0.2s;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.deed-card:hover {
+  background: rgba(255, 255, 255, 0.95);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.deed-icon {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.1), rgba(180, 124, 255, 0.1));
+  border-radius: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--primary);
+}
+
+.deed-info {
+  flex: 1;
+}
+
+.deed-info h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+  color: var(--text-dark);
+}
+
+.deed-info p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.deed-date {
+  font-size: 0.7rem;
+  color: #8f7ca0;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.deed-actions {
+  display: flex;
+  gap: 0.3rem;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.deed-actions button {
+  background: rgba(0, 0, 0, 0.02);
+  border: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 0.8rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: 0.2s;
+  color: var(--text-muted);
+}
+
+.deed-actions button:hover {
+  background: rgba(124, 92, 255, 0.1);
+}
+
+.deed-actions .edit-btn:hover {
+  color: var(--primary);
+}
+
+.deed-actions .delete-btn:hover {
+  background: rgba(224, 90, 79, 0.1);
+  color: #e05a4f;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 1.8rem;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 1.5rem;
+  backdrop-filter: blur(4px);
+}
+
+.empty-state i {
+  font-size: 2rem;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.loading {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--text-muted);
+}
+
+/* --- модальное окно --- */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(16px);
+  border-radius: 1.3rem;
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 460px;
+  position: relative;
+  box-shadow: var(--shadow-md);
+}
+
+.close {
+  position: absolute;
+  right: 1rem;
+  top: 0.7rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.close:hover {
+  color: var(--primary);
+}
+
+/* --- тосты --- */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: #2d2a3e;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  font-size: 0.85rem;
+  z-index: 1100;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: all 0.25s;
+  pointer-events: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast.success {
+  background: linear-gradient(120deg, #6fbf8a, #409c62);
+}
+
+.toast.error {
+  background: linear-gradient(120deg, #e0857a, #c55448);
+}
+
+/* --- подвал --- */
+footer {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  padding: 0.6rem 0;
+  margin-top: auto;
+  border-top: none;
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+footer p {
+  margin: 0.1rem 0;
+}
+
+/* --- адаптивность --- */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.8rem;
+  }
+  .hero-content h1 {
+    font-size: 1.8rem;
+  }
+  .hero-image {
+    min-height: 120px;
+  }
+  .hero-image i {
+    font-size: 3.5rem;
+  }
+  .card {
+    padding: 1rem;
+  }
+  .auth-form {
+    margin: 1rem auto;
+    padding: 1.2rem;
+  }
+  .deed-card {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 0.7rem;
+  }
+  .deed-icon {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+  .deed-info {
+    width: calc(100% - 3rem);
+  }
+  .deed-actions {
+    width: 100%;
+    justify-content: flex-end;
+    margin-top: 0.2rem;
+  }
+  .page-header h2 {
+    font-size: 1.2rem;
+  }
+  .btn {
+    padding: 0.4rem 1rem;
+    font-size: 0.85rem;
+  }
+}
